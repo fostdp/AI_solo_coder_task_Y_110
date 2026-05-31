@@ -1,0 +1,232 @@
+{
+  "timestamp": "2026-05-24T11:42:36.108Z",
+  "totalTests": 30,
+  "passed": 30,
+  "failed": 0,
+  "passRate": 100,
+  "tests": {
+    "passed": [
+      {
+        "testName": "过电位计算存在正值",
+        "description": "电化学动力学边界条件有效",
+        "expected": "过电位 > 0 mV",
+        "actual": "45.5 mV",
+        "passed": true
+      },
+      {
+        "testName": "过电位在合理范围",
+        "description": "计算数值稳定",
+        "expected": "10-500 mV",
+        "actual": "45.5 mV",
+        "passed": true
+      },
+      {
+        "testName": "生长速率与电流正相关",
+        "description": "高电流下生长更快",
+        "expected": "斜率 > 0",
+        "actual": "斜率 = 0.001600",
+        "passed": true
+      },
+      {
+        "testName": "线性相关性 R² > 0.5",
+        "description": "近似线性关系（考虑浓度限制）",
+        "expected": "R² > 0.5",
+        "actual": "R² = 0.8588",
+        "passed": true
+      },
+      {
+        "testName": "高电流生长速率 > 低电流",
+        "description": "单调性验证",
+        "expected": "速率比 > 1.2x",
+        "actual": "比率 = 1.50x",
+        "passed": true
+      },
+      {
+        "testName": "高浓度生长速率 > 低浓度",
+        "description": "浓度驱动生长验证",
+        "expected": "速率比 >= 1.0x",
+        "actual": "比率 = 1.50x",
+        "passed": true
+      },
+      {
+        "testName": "分形维数在合理范围",
+        "description": "形貌复杂度正常",
+        "expected": "FD ∈ [1.0, 2.0]",
+        "actual": "FD = 1.657",
+        "passed": true
+      },
+      {
+        "testName": "粗糙度计算有效",
+        "description": "界面形态分析正常",
+        "expected": "平均粗糙度 >= 0",
+        "actual": "平均 = 0.00",
+        "passed": true
+      },
+      {
+        "testName": "界面浓度梯度存在",
+        "description": "扩散场建立",
+        "expected": "界面细胞数 > 0 且梯度 > 0",
+        "actual": "界面数 = 222",
+        "passed": true
+      },
+      {
+        "testName": "尖端浓度梯度 > 平均界面梯度",
+        "description": "尖端强化生长效应",
+        "expected": "尖端梯度 > 界面梯度",
+        "actual": "0.0249 > 0.0186",
+        "passed": true
+      },
+      {
+        "testName": "无相场/浓度场数值NaN",
+        "description": "数值稳定性",
+        "expected": "无NaN值",
+        "actual": "无NaN",
+        "passed": true
+      },
+      {
+        "testName": "高度单调非递减",
+        "description": "生长无回缩现象",
+        "expected": "高度单调增加",
+        "actual": "单调增加",
+        "passed": true
+      },
+      {
+        "testName": "体积分数在物理范围",
+        "description": "物理约束",
+        "expected": "0 < VF < 1",
+        "actual": "VF = 0.041",
+        "passed": true
+      },
+      {
+        "testName": "特征字段存在: fractalDimension",
+        "description": "形态学fractalDimension记录",
+        "expected": "字段存在且有效",
+        "actual": "1.687",
+        "passed": true
+      },
+      {
+        "testName": "特征字段存在: interfaceLength",
+        "description": "形态学interfaceLength记录",
+        "expected": "字段存在且有效",
+        "actual": 300,
+        "passed": true
+      },
+      {
+        "testName": "特征字段存在: surfaceArea",
+        "description": "形态学surfaceArea记录",
+        "expected": "字段存在且有效",
+        "actual": 1200,
+        "passed": true
+      },
+      {
+        "testName": "特征字段存在: branchCount",
+        "description": "形态学branchCount记录",
+        "expected": "字段存在且有效",
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "testName": "特征字段存在: tipCount",
+        "description": "形态学tipCount记录",
+        "expected": "字段存在且有效",
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "testName": "特征字段存在: roughness",
+        "description": "形态学roughness记录",
+        "expected": "字段存在且有效",
+        "actual": "0.00",
+        "passed": true
+      },
+      {
+        "testName": "特征字段存在: maxHeight",
+        "description": "形态学maxHeight记录",
+        "expected": "字段存在且有效",
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "testName": "特征字段存在: averageHeight",
+        "description": "形态学averageHeight记录",
+        "expected": "字段存在且有效",
+        "actual": -22,
+        "passed": true
+      },
+      {
+        "testName": "特征字段存在: volumeFraction",
+        "description": "形态学volumeFraction记录",
+        "expected": "字段存在且有效",
+        "actual": "0.028",
+        "passed": true
+      },
+      {
+        "testName": "记录区域存在: features",
+        "description": "数据区域features",
+        "expected": "区域存在",
+        "actual": "存在",
+        "passed": true
+      },
+      {
+        "testName": "记录区域存在: phaseField",
+        "description": "数据区域phaseField",
+        "expected": "区域存在",
+        "actual": "存在",
+        "passed": true
+      },
+      {
+        "testName": "记录区域存在: parameters",
+        "description": "数据区域parameters",
+        "expected": "区域存在",
+        "actual": "存在",
+        "passed": true
+      },
+      {
+        "testName": "记录区域存在: gridInfo",
+        "description": "数据区域gridInfo",
+        "expected": "区域存在",
+        "actual": "存在",
+        "passed": true
+      },
+      {
+        "testName": "记录区域存在: kinetics",
+        "description": "数据区域kinetics",
+        "expected": "区域存在",
+        "actual": "存在",
+        "passed": true
+      },
+      {
+        "testName": "动力学参数存在: exchangeCurrentDensity",
+        "description": "电化学参数exchangeCurrentDensity",
+        "expected": "参数存在",
+        "actual": 0.1,
+        "passed": true
+      },
+      {
+        "testName": "动力学参数存在: alphaA",
+        "description": "电化学参数alphaA",
+        "expected": "参数存在",
+        "actual": 0.5,
+        "passed": true
+      },
+      {
+        "testName": "动力学参数存在: alphaC",
+        "description": "电化学参数alphaC",
+        "expected": "参数存在",
+        "actual": 0.5,
+        "passed": true
+      }
+    ],
+    "failed": []
+  },
+  "modelInfo": {
+    "type": "CoupledPhaseFieldSimulation",
+    "features": [
+      "Butler-Volmer电化学动力学",
+      "相场-浓度场耦合求解",
+      "局部过电位计算",
+      "浓度梯度依赖生长",
+      "自适应网格框架"
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "totalTests": 24,
+  "passedTests": 24,
+  "failedTests": 0,
+  "testCases": [
+    {
+      "name": "生长速率与电流正相关",
+      "assertion": "斜率 > 0",
+      "expected": "slope > 0",
+      "actual": "slope = 0.002400",
+      "passed": true
+    },
+    {
+      "name": "线性相关性 (R² > 0.6)",
+      "assertion": "R² > 0.6 (考虑浓度限制的非线性)",
+      "expected": "R² > 0.6",
+      "actual": "R² = 0.7333",
+      "passed": true
+    },
+    {
+      "name": "生长速率随电流增加",
+      "assertion": "高电流生长速率 > 低电流生长速率",
+      "expected": "速率比 > 1.2x",
+      "actual": "1.67x",
+      "passed": true
+    },
+    {
+      "name": "高浓度下分形维数增加",
+      "assertion": "高浓度分形维数 > 低浓度分形维数",
+      "expected": "高: 1.503 > 低: 1.462",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "高浓度下表面粗糙度增加",
+      "assertion": "高浓度粗糙度 > 低浓度粗糙度",
+      "expected": "高: 0.30 > 低: 0.00",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "分形维数随浓度单调非递减",
+      "assertion": "分形维数不随浓度增加而显著下降",
+      "expected": "单调趋势",
+      "actual": "符合",
+      "passed": true
+    },
+    {
+      "name": "特征字段存在: fractalDimension",
+      "assertion": "fractalDimension 存在且有效",
+      "expected": "存在",
+      "actual": "值 = 1.445",
+      "passed": true
+    },
+    {
+      "name": "特征字段存在: interfaceLength",
+      "assertion": "interfaceLength 存在且有效",
+      "expected": "存在",
+      "actual": "值 = 66",
+      "passed": true
+    },
+    {
+      "name": "特征字段存在: surfaceArea",
+      "assertion": "surfaceArea 存在且有效",
+      "expected": "存在",
+      "actual": "值 = 900",
+      "passed": true
+    },
+    {
+      "name": "特征字段存在: branchCount",
+      "assertion": "branchCount 存在且有效",
+      "expected": "存在",
+      "actual": "值 = 0",
+      "passed": true
+    },
+    {
+      "name": "特征字段存在: tipCount",
+      "assertion": "tipCount 存在且有效",
+      "expected": "存在",
+      "actual": "值 = 0",
+      "passed": true
+    },
+    {
+      "name": "特征字段存在: roughness",
+      "assertion": "roughness 存在且有效",
+      "expected": "存在",
+      "actual": "值 = 0.00",
+      "passed": true
+    },
+    {
+      "name": "特征字段存在: maxHeight",
+      "assertion": "maxHeight 存在且有效",
+      "expected": "存在",
+      "actual": "值 = 15",
+      "passed": true
+    },
+    {
+      "name": "特征字段存在: averageHeight",
+      "assertion": "averageHeight 存在且有效",
+      "expected": "存在",
+      "actual": "值 = -16",
+      "passed": true
+    },
+    {
+      "name": "特征字段存在: volumeFraction",
+      "assertion": "volumeFraction 存在且有效",
+      "expected": "存在",
+      "actual": "值 = 0.042",
+      "passed": true
+    },
+    {
+      "name": "记录区域存在: features",
+      "assertion": "features 存在",
+      "expected": "存在",
+      "actual": "类型: object",
+      "passed": true
+    },
+    {
+      "name": "记录区域存在: phaseField",
+      "assertion": "phaseField 存在",
+      "expected": "存在",
+      "actual": "类型: object",
+      "passed": true
+    },
+    {
+      "name": "记录区域存在: parameters",
+      "assertion": "parameters 存在",
+      "expected": "存在",
+      "actual": "类型: object",
+      "passed": true
+    },
+    {
+      "name": "记录区域存在: gridInfo",
+      "assertion": "gridInfo 存在",
+      "expected": "存在",
+      "actual": "类型: object",
+      "passed": true
+    },
+    {
+      "name": "枝晶高度时间序列单调非递减",
+      "assertion": "高度随时间不下降",
+      "expected": "单调非递减",
+      "actual": "符合",
+      "passed": true
+    },
+    {
+      "name": "分形维数时间序列趋势合理",
+      "assertion": "分形维数不显著下降",
+      "expected": "稳定或增加",
+      "actual": "符合",
+      "passed": true
+    },
+    {
+      "name": "分形维数在合理范围 (1.0-2.0)",
+      "assertion": "1.0 ≤ FD ≤ 2.0",
+      "expected": "1.0-2.0",
+      "actual": "1.445",
+      "passed": true
+    },
+    {
+      "name": "表面积为正值",
+      "assertion": "surfaceArea > 0",
+      "expected": "> 0",
+      "actual": 900,
+      "passed": true
+    },
+    {
+      "name": "体积分数在0-1之间",
+      "assertion": "0 < volumeFraction < 1",
+      "expected": "0-1",
+      "actual": "0.042",
+      "passed": true
+    }
+  ]
+}

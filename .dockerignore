@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+*.log
+data/
+logs/
+.DS_Store
+.env
+.env.local
+test_*.js
+debug_*.js

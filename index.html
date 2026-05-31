@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可充电锌空气电池锌枝晶模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔋 可充电锌空气电池锌枝晶模拟</h1>
+            <p class="subtitle">调节充电参数，平衡充电效率与安全性，避免枝晶短路！</p>
+        </header>
+
+        <div class="main-content">
+            <div class="simulation-panel">
+                <div class="canvas-container">
+                    <canvas id="simulationCanvas" width="600" height="500"></canvas>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-color zinc"></span>
+                            <span>锌电极</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color dendrite"></span>
+                            <span>锌枝晶</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color electrolyte"></span>
+                            <span>电解液</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color air-cathode"></span>
+                            <span>空气阴极</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">充电时间:</span>
+                        <span id="chargeTime" class="status-value">0.0 s</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">充电容量:</span>
+                        <span id="chargeCapacity" class="status-value">0.0 mAh</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label risk">短路风险:</span>
+                        <span id="shortCircuitRisk" class="status-value risk-low">0%</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">当前得分:</span>
+                        <span id="currentScore" class="status-value score">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-section">
+                    <h3>⚡ 充电参数控制</h3>
+                    
+                    <div class="control-group">
+                        <label for="currentSlider">充电电流: <span id="currentValue">50</span> mA/cm²</label>
+                        <input type="range" id="currentSlider" min="10" max="150" value="50" step="5">
+                        <div class="range-labels">
+                            <span>低电流</span>
+                            <span>高电流</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="concentrationSlider">锌酸盐浓度: <span id="concentrationValue">50</span> mol/m³</label>
+                        <input type="range" id="concentrationSlider" min="10" max="100" value="50" step="5">
+                        <div class="range-labels">
+                            <span>低浓度</span>
+                            <span>高浓度</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>🎮 模拟控制</h3>
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-primary">开始充电</button>
+                        <button id="pauseBtn" class="btn btn-secondary" disabled>暂停</button>
+                        <button id="resetBtn" class="btn btn-danger">重置</button>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="speedSlider">模拟速度: <span id="speedValue">1</span>x</label>
+                        <input type="range" id="speedSlider" min="0.5" max="3" value="1" step="0.5">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>📊 实时数据</h3>
+                    <div class="data-display">
+                        <div class="data-row">
+                            <span class="data-label">枝晶生长速率:</span>
+                            <span id="growthRate" class="data-value">0.0 μm/s</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">表面过电位:</span>
+                            <span id="overpotential" class="data-value">0.0 mV</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">平均浓度:</span>
+                            <span id="avgConcentration" class="data-value">0.0 mol/m³</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">枝晶高度:</span>
+                            <span id="dendriteHeight" class="data-value">0 μm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>🏆 游戏说明</h3>
+                    <div class="game-info">
+                        <p><strong>目标:</strong> 在避免枝晶短路的前提下，尽可能高效地充电！</p>
+                        <ul>
+                            <li>⬆️ 高电流 → 充电快，但枝晶生长快</li>
+                            <li>⬇️ 低电流 → 充电慢，但枝晶生长慢</li>
+                            <li>🔬 高浓度 → 反应快，枝晶多</li>
+                            <li>⚠️ 枝晶触及空气阴极 → 短路失败</li>
+                        </ul>
+                        <p class="tip">💡 提示：动态调节参数，找到最佳平衡点！</p>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>💾 历史记录</h3>
+                    <div id="historyList" class="history-list">
+                        <p class="empty-history">暂无记录</p>
+                    </div>
+                    <button id="saveRecordBtn" class="btn btn-outline">保存当前记录</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gameOverModal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="modalTitle">游戏结束</h2>
+                <p id="modalMessage"></p>
+                <div class="final-stats">
+                    <div class="stat-row">
+                        <span>充电时间:</span>
+                        <span id="finalTime">0 s</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>充电容量:</span>
+                        <span id="finalCapacity">0 mAh</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>最终得分:</span>
+                        <span id="finalScore" class="final-score">0</span>
+                    </div>
+                </div>
+                <button id="restartBtn" class="btn btn-primary">再来一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="simulation.js"></script>
+    <script src="webgl_renderer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
